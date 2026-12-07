@@ -78,7 +78,7 @@ Tauri sets the default window title from the project name, so the title bar star
 ![tauri.conf.json in Notepad](images/tauri.conf.json.png)
 *The `"title"` line inside the `windows` section now holds my name.*
 
-![Window with the new title](images/tauri-title-bar-updated.png)
+![Window with the new title](images/tauri-title-bar-updated.png)  
 *After I saved the file, Tauri rebuilt the app on its own, and the title bar now reads "Xavier Mampouya - System Properties".*
 
 ## 4. Building the window
@@ -91,7 +91,7 @@ The routine was the same each time: open the file in Notepad, select everything 
 
 I replaced the "Welcome to Tauri" page with a section for each tab, plus the OK, Cancel and Apply buttons. Each tab button carries a label, like `education`, that matches the `id` of its section. That link is how the tabs will find their content later.
 
-![The unstyled window](images/page-unstyled.png)
+![The unstyled window](images/page-unstyled.png)  
 *With structure only, all the content is in place, but the tabs are plain buttons, the headings are oversized and everything is left-aligned. It looks like an ordinary web page.*
 
 ### Looks: `styles.css`
@@ -106,16 +106,16 @@ I replaced the starter script, which only handled the "Greet" button, with one t
 
 With all three files in place, each tab works. Clicking one swaps the content and raises that tab.
 
-![General tab](images/general-tab.png)
+![General tab](images/general-tab.png)  
 *General: name and role, a short summary, who the program is registered to, contact details and spoken languages.*
 
-![Experience tab](images/experience-tab.png)
+![Experience tab](images/experience-tab.png)  
 *Experience: four jobs, newest first, each with company, location, dates and three bullet points.*
 
-![Education tab](images/education-tab.png)
+![Education tab](images/education-tab.png)  
 *Education: the Bachelor's degree at WSB Merito, the 4.81 / 5.00 GPA and the seven relevant courses in two columns.*
 
-![Skills tab](images/skills-tab.png)
+![Skills tab](images/skills-tab.png)  
 *Skills: six categories, from programming languages to collaboration tools, laid out as a table.*
 
 ## 6. Where it stands
