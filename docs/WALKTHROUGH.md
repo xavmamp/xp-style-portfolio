@@ -8,6 +8,8 @@ All commands in this walkthrough were typed in Command Prompt (press the Windows
 
 A PDF is flat, and a web page is just another web page. I wanted something that feels like opening a program. The plan was one XP-style window with four tabs (General, Experience, Education and Skills), filled with the content of my CV and built with Tauri, which turns plain HTML, CSS and JavaScript into a native desktop app. Keeping it to plain web technologies meant I could focus on the design instead of learning a framework.
 
+> **A quick note on the screenshots:** My Windows setup is customized with **RetroShell** and **OldNewExplorer** to look like Windows XP. Because of that, the window borders, title bars and taskbar in the screenshots below all have the classic XP look—including the installers, Command Prompt and the Tauri app itself. If you're following along on standard Windows 10 or 11, your windows will keep their modern borders while the inner app content stays the same.
+
 ## 2. Preparing the machine
 
 Tauri builds the native shell with Rust, and Rust on Windows needs Microsoft's C++ build tools. The web part runs on Node.js, so you need that as well. I already had Node.js installed, which I confirmed by running `node -v` and getting a version number back. If that command prints "not recognized", install Node.js first.
@@ -96,7 +98,7 @@ I replaced the "Welcome to Tauri" page with a section for each tab, plus the OK,
 
 ### Looks: `styles.css`
 
-I replaced the starter stylesheet with the XP colors, the tab and button borders, and grid layouts for the coursework and skills. At this stage, the window gets its visual styling, but it still shows the General view and cannot switch tabs yet because `main.js` has not been updated with the click-handling script.
+I replaced the starter stylesheet with the XP colors, the tab and button borders, and grid layouts for the coursework and skills. At this stage, the window gets its visual styling, but it only shows the General view and cannot switch tabs yet because `main.js` has not been updated with the click-handling script.
 
 ### Behavior: `main.js`
 
