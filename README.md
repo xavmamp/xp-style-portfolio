@@ -29,6 +29,6 @@ The Windows XP "System Properties" idea comes from [Saba Burduli's portfolio](ht
 
 ## License
 
-The code is released under the [MIT License](LICENSE).
+The code is released under the [MIT License](LICENSE.txt).
 
 The CV content (text, contact details and screenshots of it) is mine and isn't licensed for reuse.
