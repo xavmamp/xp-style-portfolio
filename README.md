@@ -6,6 +6,10 @@
 
 **[Read the build walkthrough](docs/WALKTHROUGH.md)**: how I made it, step by step, with screenshots.
 
+## Download
+
+[Download the Windows program](release/xavier-cv.exe?raw=true), a single `.exe` that opens the CV with a double-click. It runs on Windows 10 and 11. Windows may show a SmartScreen warning because the file isn't code-signed: click **More info**, then **Run anyway**.
+
 ## Run locally
 
 You need [Node.js](https://nodejs.org), [Rust](https://www.rust-lang.org/tools/install) and, on Windows, the Visual Studio C++ build tools.
