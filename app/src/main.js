@@ -1,3 +1,6 @@
+import { defaultCv } from "./data.js";
+console.log(defaultCv);
+
 const tabs = document.querySelectorAll(".tab");
 const pages = document.querySelectorAll(".page");
 
