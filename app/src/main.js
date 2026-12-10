@@ -30,7 +30,8 @@ function bulletList(items, className) {
 
 function subsection(heading, text) {
   const frag = document.createDocumentFragment();
-  frag.append(el("h2", "", heading + ":"), multiline(text));
+  if (heading) frag.append(el("h2", "", heading + ":"));
+  if (text) frag.append(multiline(text));
   return frag;
 }
 
@@ -38,9 +39,53 @@ function editField(labelText, value, onInput, multiline = false) {
   const label = el("label", "edit-field", labelText);
   const input = el(multiline ? "textarea" : "input");
   input.value = value;
-  input.addEventListener("input", () => onInput(input.value));
+  input.addEventListener("input", () => {
+    input.setCustomValidity("");
+    onInput(input.value);
+  });
   label.append(input);
   return label;
+}
+
+function cleanValue(value) {
+  return value.trim() ? value : "";
+}
+
+function cleanSections(sections) {
+  return sections
+    .map((section) => ({
+      ...section,
+      heading: cleanValue(section.heading),
+      text: cleanValue(section.text),
+    }))
+    .filter((section) => section.heading || section.text);
+}
+
+function cleanCv(cv) {
+  const cleaned = structuredClone(cv);
+  cleaned.general.role = cleanValue(cleaned.general.role);
+  cleaned.general.sections = cleanSections(cleaned.general.sections);
+  cleaned.experience.jobs.forEach((job) => {
+    job.company = cleanValue(job.company);
+    job.location = cleanValue(job.location);
+    job.dates = cleanValue(job.dates);
+    job.bullets = job.bullets.filter((bullet) => bullet.trim());
+  });
+  cleaned.education.degrees.forEach((degree) => {
+    degree.college = cleanValue(degree.college);
+    degree.location = cleanValue(degree.location);
+    degree.dates = cleanValue(degree.dates);
+    degree.sections = cleanSections(degree.sections);
+    degree.coursework = degree.coursework.filter((course) => course.trim());
+  });
+  cleaned.skills.categories.forEach((category) => {
+    category.name = cleanValue(category.name);
+    category.skills = category.skills.filter((skill) => skill.trim());
+  });
+  cleaned.skills.categories = cleaned.skills.categories.filter(
+    (category) => category.name || category.skills.length
+  );
+  return cleaned;
 }
 
 // ---------- one render function per tab ----------
@@ -368,18 +413,24 @@ function renderAll(cv) {
   renderSkills(cv.skills);
 }
 
-const saved = load(defaultCv);
+let saved = load(defaultCv);
 let working = structuredClone(saved);
 let isEditing = false;
+let editSnapshot = "";
+let appWindow;
+let isClosing = false;
 renderAll(working);
 
+const panel = document.querySelector(".panel");
 const editButton = document.querySelector(".edit-button");
 const okButton = document.getElementById("ok");
 const cancelButton = document.getElementById("cancel");
 const applyButton = document.getElementById("apply");
+const closeWarning = document.getElementById("close-warning");
 
 editButton.addEventListener("click", () => {
   isEditing = true;
+  editSnapshot = JSON.stringify(working);
   editButton.hidden = isEditing;
   okButton.disabled = true;
   cancelButton.disabled = false;
@@ -393,15 +444,100 @@ editButton.addEventListener("click", () => {
   }
 });
 
-cancelButton.addEventListener("click", () => {
-  working = structuredClone(saved);
+function exitEditMode() {
   isEditing = false;
+  editSnapshot = "";
   renderAll(working);
   editButton.hidden = isEditing;
   okButton.disabled = false;
   cancelButton.disabled = true;
   applyButton.disabled = true;
   editButton.focus();
+}
+
+function updateApplyState() {
+  if (isEditing) {
+    applyButton.disabled = JSON.stringify(working) === editSnapshot;
+  }
+}
+
+panel.addEventListener("input", updateApplyState);
+panel.addEventListener("click", updateApplyState);
+
+cancelButton.addEventListener("click", () => {
+  working = structuredClone(saved);
+  exitEditMode();
+});
+
+function validateWorking() {
+  let tab = "general";
+  let field = document.getElementById("general").querySelector("input");
+  let message = "Enter a name.";
+
+  if (working.general.name.trim()) {
+    const jobIndex = working.experience.jobs.findIndex((job) => !job.title.trim());
+    const degreeIndex = working.education.degrees.findIndex((degree) => !degree.name.trim());
+    if (jobIndex !== -1) {
+      tab = "experience";
+      field = document.querySelectorAll(".edit-job")[jobIndex].querySelector("input");
+      message = "Enter a job title.";
+    } else if (degreeIndex !== -1) {
+      tab = "education";
+      field = document.querySelectorAll(".edit-degree")[degreeIndex].querySelector("input");
+      message = "Enter a degree name.";
+    } else {
+      return true;
+    }
+  }
+
+  showTab(document.querySelector(`[data-tab="${tab}"]`));
+  field.setCustomValidity(message);
+  field.reportValidity();
+  return false;
+}
+
+applyButton.addEventListener("click", () => {
+  if (!validateWorking()) return;
+  working = cleanCv(working);
+  exitEditMode();
+});
+
+function saveWorking() {
+  const candidate = isEditing ? cleanCv(working) : working;
+  if (!save(candidate)) {
+    window.alert("Could not save your CV. Your changes are still open.");
+    return false;
+  }
+  working = candidate;
+  saved = structuredClone(candidate);
+  if (isEditing) exitEditMode();
+  return true;
+}
+
+async function destroyWindow() {
+  if (isClosing) return;
+  isClosing = true;
+  try {
+    await appWindow.destroy();
+  } catch (error) {
+    isClosing = false;
+    console.error("Could not close the window.", error);
+    window.alert("Could not close the window. Please try again.");
+  }
+}
+
+okButton.addEventListener("click", () => {
+  if (isClosing) return;
+  if (saveWorking()) void destroyWindow();
+});
+
+closeWarning.addEventListener("close", () => {
+  if (closeWarning.returnValue === "no") {
+    void destroyWindow();
+  } else if (closeWarning.returnValue === "yes") {
+    if (isEditing && !validateWorking()) return;
+    if (saveWorking()) void destroyWindow();
+  }
 });
 
 // ---------- tab switching (unchanged) ----------
@@ -426,3 +562,26 @@ function showTab(tab) {
 tabs.forEach((tab) => {
   tab.addEventListener("click", () => showTab(tab));
 });
+
+async function initializeWindow() {
+  try {
+    appWindow = window.__TAURI__.window.getCurrentWindow();
+    await appWindow.onCloseRequested((event) => {
+      event.preventDefault();
+      if (isClosing || closeWarning.open) return;
+      if (JSON.stringify(working) === JSON.stringify(saved)) {
+        void destroyWindow();
+      } else {
+        closeWarning.returnValue = "";
+        closeWarning.showModal();
+      }
+    });
+    editButton.disabled = false;
+    okButton.disabled = false;
+  } catch (error) {
+    console.error("Could not initialize window controls.", error);
+    window.alert("Could not initialize window controls. Editing and saving are unavailable.");
+  }
+}
+
+void initializeWindow();

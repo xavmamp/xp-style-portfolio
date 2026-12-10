@@ -28,14 +28,24 @@
     </div>
 
     <footer class="footer">
-      <button type="button" class="edit-button">Edit</button>
+      <button type="button" class="edit-button" disabled>Edit</button>
       <div class="buttons">
-        <button type="button" id="ok">OK</button>
+        <button type="button" id="ok" disabled>OK</button>
         <button type="button" id="cancel" disabled>Cancel</button>
         <button type="button" id="apply" disabled>Apply</button>
       </div>
     </footer>
   </main>
+
+  <dialog id="close-warning" aria-labelledby="close-warning-title" aria-describedby="close-warning-message">
+    <h2 id="close-warning-title">Unsaved changes</h2>
+    <p id="close-warning-message">Save your changes before closing?</p>
+    <form method="dialog" class="buttons">
+      <button type="submit" value="yes">Yes</button>
+      <button type="submit" value="no">No</button>
+      <button type="submit" value="cancel" autofocus>Cancel</button>
+    </form>
+  </dialog>
 </body>
 
 </html>

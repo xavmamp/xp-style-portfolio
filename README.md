@@ -23,6 +23,10 @@ npm run tauri dev
 
 The first run compiles Tauri's Rust code from scratch, so it takes a few minutes.
 
+In the development version, use **Edit** to change the CV, **Apply** to preview
+changes, and **OK** to save them on this computer and close the window. Cancel
+restores the last saved version.
+
 ## Tech
 
 Tauri, with plain HTML, CSS and JavaScript.

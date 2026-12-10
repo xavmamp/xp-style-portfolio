@@ -218,3 +218,24 @@ dd {
 .buttons button:disabled {
   color: #888;
 }
+
+#close-warning {
+  width: min(360px, calc(100% - 32px));
+  padding: 14px;
+  background: #ece9d8;
+  border: 2px solid #003c74;
+  color: #000;
+  font: inherit;
+}
+
+#close-warning::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+#close-warning h2 {
+  margin: 0 0 8px;
+}
+
+#close-warning .buttons {
+  margin-top: 16px;
+}
