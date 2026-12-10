@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "xavier-cv",
+  "productName": "Luna",
   "version": "0.1.0",
   "identifier": "com.admin.app",
   "build": {
@@ -10,7 +10,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Xavier Mampouya - System Properties",
+        "title": "System Properties",
         "width": 800,
         "height": 600
       }
