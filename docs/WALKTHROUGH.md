@@ -132,24 +132,20 @@ The four tabs worked, but their contents were still fixed in the HTML. To let so
 
 I started by creating `data.js` inside `app\src`. Its `defaultCv` object holds the information for all four tabs: general details and sections, jobs, degrees and coursework, and skill categories. These defaults are included in the app.
 
-![Creating data.js in Command Prompt](images/create-data-js.png)
-
+![Creating data.js in Command Prompt](images/create-data-js.png)  
 *A new `data.js` file in the source folder. The CV data would move here from the HTML.*
 
 Before changing the display, I imported the object into `main.js` and temporarily logged it to check that the module loaded correctly.
 
-![Importing and logging the CV object](images/updated-main-js.png)
-
+![Importing and logging the CV object](images/updated-main-js.png)  
 *At this intermediate stage, `main.js` imports `defaultCv` and sends it to the console.*
 
-![CV object in DevTools](images/new-js-object-in-dev-tool-console.png)
-
+![CV object in DevTools](images/new-js-object-in-dev-tool-console.png)  
 *DevTools shows the four parts of the object: education, experience, general and skills.*
 
 Once the data was available, I emptied the tab sections in `index.html` and updated `main.js` to build their contents from the object. The tab buttons and their matching section IDs stayed in place, so tab switching could continue to work.
 
-![Empty tab sections in index.html](images/updated-index-html.png)
-
+![Empty tab sections in index.html](images/updated-index-html.png)  
 *The sections are empty at this stage because JavaScript will fill them from the CV data. The footer controls were added back later.*
 
 ## 8. Adding Edit Mode
@@ -158,8 +154,7 @@ Once the data was available, I emptied the tab sections in `index.html` and upda
 
 I added `storage.js` to load and save the CV through `localStorage`. On launch, the app uses saved data if it is available and passes the basic shape check; otherwise it starts with a copy of the built-in defaults. The app keeps a separate working copy for edits.
 
-![Storage functions in storage.js](images/storage-js-content.png)
-
+![Storage functions in storage.js](images/storage-js-content.png)  
 *The `load` and `save` functions keep storage access in one place. Saving reports whether it succeeded, and loading falls back to the defaults when needed.*
 
 The saved data lives in the app's storage on that computer, not inside the executable. That keeps the program distributable as a single `.exe` without putting an extra CV file beside it. The development app and the release executable use separate storage.
@@ -168,20 +163,17 @@ The saved data lives in the app's storage on that computer, not inside the execu
 
 I first added **Edit** as blue text at the bottom-left. At this stage it was only a visual control: clicking it didn't yet make the CV editable.
 
-![Early Edit button](images/edit-button-non-responsive.png)
-
+![Early Edit button](images/edit-button-non-responsive.png)  
 *The first version of Edit appeared in the footer before its behavior was connected.*
 
 I then brought back the **OK**, **Cancel** and **Apply** buttons and connected their states to Edit Mode.
 
-![Footer buttons restored](images/buttons-back.png)
-
+![Footer buttons restored](images/buttons-back.png)  
 *In the normal view, Edit and OK are available; Cancel and Apply start disabled.*
 
 The editable fields came next, one tab at a time. General has a required name, an optional role and sections. Experience has jobs and bullets; Education has degrees, sections and coursework; Skills has categories and individual skills. The app checks required names and titles and drops empty optional entries when changes are applied.
 
-![Editable General tab](images/editable-fields.png)
-
+![Editable General tab](images/editable-fields.png)  
 *Edit Mode replaces the General view with plain-text fields. Cancel is available, while Apply waits for a change.*
 
 **Apply** updates the view and leaves Edit Mode without saving to storage. **OK** saves and closes. **Cancel** restores the last saved CV, including undoing changes that had been applied but not saved.
@@ -190,8 +182,7 @@ The editable fields came next, one tab at a time. General has a required name, a
 
 Closing the window also needs to account for edits. If there are unsaved changes, the app asks whether to save them: **Yes** saves and closes, **No** closes without saving, and **Cancel** returns to the app. Required fields are checked before saving.
 
-![Unsaved changes warning](images/close-warning.png)
-
+![Unsaved changes warning](images/close-warning.png)  
 *The warning offers all three choices while preserving the editing window behind it.*
 
 ## 9. Building and checking the updated app
