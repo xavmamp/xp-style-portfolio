@@ -1,14 +1,14 @@
-# Xavier Mampouya - System Properties
+# Luna - System Properties
 
 > My CV as a desktop mini-program styled like a Windows XP "System Properties" window, with tabs for General, Experience, Education and Skills. Built with Tauri.
 
-![General tab of the CV window](docs/images/general-tab.png)
+![General tab of the Luna CV window](docs/images/luna-system-properties.png)
 
 **[Read the build walkthrough](docs/WALKTHROUGH.md)**: how I made it, step by step, with screenshots.
 
 ## Download
 
-[Download the Windows program](release/xavier-cv.exe?raw=true), a single `.exe` that opens the CV with a double-click. It runs on Windows 10 and 11. Windows may show a SmartScreen warning because the file isn't code-signed: click **More info**, then **Run anyway**.
+[Download the Windows program](release/app.exe?raw=true), a single `.exe` that opens the CV with a double-click. It runs on Windows 10 and 11. Windows may show a SmartScreen warning because the file isn't code-signed: click **More info**, then **Run anyway**.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npm run tauri dev
 
 The first run compiles Tauri's Rust code from scratch, so it takes a few minutes.
 
-In the development version, use **Edit** to change the CV, **Apply** to preview
+In the app, use **Edit** to change the CV, **Apply** to preview
 changes, and **OK** to save them on this computer and close the window. Cancel
 restores the last saved version.
 
