@@ -8,7 +8,7 @@
 
 ## Download
 
-[Download the Windows program](release/app.exe?raw=true), a single `.exe` that opens the CV with a double-click. It runs on Windows 10 and 11. Windows may show a SmartScreen warning because the file isn't code-signed: click **More info**, then **Run anyway**.
+[Download the Windows program](release/app.exe?raw=true) and make your own CV. The single `.exe` opens the CV with a double-click. You can customize the CV directly in the program: open **Edit**, make your changes, and apply or save them. It runs on Windows 10 and 11. Windows may show a SmartScreen warning because the file isn't code-signed: click **More info**, then **Run anyway**.
 
 ## Run locally
 
