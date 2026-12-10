@@ -195,6 +195,17 @@ npm run tauri -- build --no-bundle
 
 Tauri produced `app\src-tauri\target\release\app.exe`. I ran the build and tested the editing and saving flow, including renaming the executable. A user doesn't need to install or run Tauri to open it, although Windows needs the Microsoft Edge WebView2 Runtime.
 
-## 10. State of affairs
+At this point, the earlier executable in `release` had not yet been replaced. The window title and product name still needed a change before another build and release check.
 
-The earlier executable in `release` has not yet been replaced by this updated build. The window title and product name are also due for a change; after that, I will rebuild and check the executable again before updating the release file and download link.
+## 10. Naming Luna
+
+I named the product Luna and changed the window title to "System Properties". I also generated Tauri's icon files from the Luna logo and built the executable again.
+
+![Luna's System Properties window](images/luna-system-properties.png)<br>
+*The General tab with the new window title and Luna icon in the title bar.*
+
+I copied the new `app.exe` into `release` and updated the README download link.
+
+## 11. State of affairs
+
+The rebuilt executable shows the Luna icon in File Explorer, but the taskbar still shows the old icon. That issue remains open.
