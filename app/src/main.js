@@ -96,6 +96,72 @@ function renderGeneral(data) {
 function renderExperience(data) {
   const page = document.getElementById("experience");
   page.replaceChildren();
+  if (isEditing) {
+    data.jobs.forEach((job, jobIndex) => {
+      const box = el("div", "edit-section edit-job");
+      const fields = [
+        ["Title (required)", "title"],
+        ["Company", "company"],
+        ["Location", "location"],
+        ["Dates", "dates"],
+      ];
+      fields.forEach(([label, key]) => {
+        const field = editField(label, job[key], (value) => {
+          job[key] = value;
+        });
+        if (key === "title") field.querySelector("input").required = true;
+        box.append(field);
+      });
+
+      job.bullets.forEach((bullet, bulletIndex) => {
+        const row = el("div", "edit-bullet");
+        const field = editField(`Bullet ${bulletIndex + 1}`, bullet, (value) => {
+          job.bullets[bulletIndex] = value;
+        });
+        const remove = el("button", "edit-action", "Remove bullet");
+        remove.type = "button";
+        remove.setAttribute("aria-label", `Remove bullet ${bulletIndex + 1} from job ${jobIndex + 1}`);
+        remove.addEventListener("click", () => {
+          job.bullets.splice(bulletIndex, 1);
+          renderExperience(data);
+          page.querySelectorAll(".add-bullet")[jobIndex].focus();
+        });
+        row.append(field, remove);
+        box.append(row);
+      });
+
+      const addBullet = el("button", "edit-action add-bullet", "Add bullet");
+      addBullet.type = "button";
+      addBullet.addEventListener("click", () => {
+        job.bullets.push("");
+        renderExperience(data);
+        const bullets = page.querySelectorAll(".edit-job")[jobIndex].querySelectorAll(".edit-bullet input");
+        bullets[bullets.length - 1].focus();
+      });
+      const removeJob = el("button", "edit-action", "Remove job");
+      removeJob.type = "button";
+      removeJob.setAttribute("aria-label", `Remove job ${jobIndex + 1}`);
+      removeJob.addEventListener("click", () => {
+        data.jobs.splice(jobIndex, 1);
+        renderExperience(data);
+        page.querySelector(".add-job").focus();
+      });
+      box.append(addBullet, removeJob);
+      page.append(box);
+    });
+
+    const addJob = el("button", "edit-action add-job", "Add job");
+    addJob.type = "button";
+    addJob.addEventListener("click", () => {
+      data.jobs.push({ title: "", company: "", location: "", dates: "", bullets: [] });
+      renderExperience(data);
+      const jobs = page.querySelectorAll(".edit-job");
+      jobs[jobs.length - 1].querySelector("input").focus();
+    });
+    page.append(addJob);
+    return;
+  }
+
   data.jobs.forEach((job) => {
     const box = el("div", "job");
     box.append(el("h3", "", job.title));
@@ -109,6 +175,106 @@ function renderExperience(data) {
 function renderEducation(data) {
   const page = document.getElementById("education");
   page.replaceChildren();
+  if (isEditing) {
+    data.degrees.forEach((degree, degreeIndex) => {
+      const box = el("div", "edit-section edit-degree");
+      const fields = [
+        ["Degree name (required)", "name"],
+        ["College", "college"],
+        ["Location", "location"],
+        ["Dates", "dates"],
+      ];
+      fields.forEach(([label, key]) => {
+        const field = editField(label, degree[key], (value) => {
+          degree[key] = value;
+        });
+        if (key === "name") field.querySelector("input").required = true;
+        box.append(field);
+      });
+
+      degree.sections.forEach((section, sectionIndex) => {
+        const row = el("div", "edit-section degree-section");
+        const heading = editField("Heading", section.heading, (value) => {
+          section.heading = value;
+        });
+        const text = editField("Text", section.text, (value) => {
+          section.text = value;
+        }, true);
+        const remove = el("button", "edit-action", "Remove section");
+        remove.type = "button";
+        remove.setAttribute("aria-label", `Remove section ${sectionIndex + 1} from degree ${degreeIndex + 1}`);
+        remove.addEventListener("click", () => {
+          degree.sections.splice(sectionIndex, 1);
+          renderEducation(data);
+          page.querySelectorAll(".add-degree-section")[degreeIndex].focus();
+        });
+        row.append(heading, text, remove);
+        box.append(row);
+      });
+
+      const addSection = el("button", "edit-action add-degree-section", "Add section");
+      addSection.type = "button";
+      addSection.addEventListener("click", () => {
+        degree.sections.push({ heading: "", text: "" });
+        renderEducation(data);
+        const sections = page.querySelectorAll(".edit-degree")[degreeIndex].querySelectorAll(".degree-section");
+        sections[sections.length - 1].querySelector("input").focus();
+      });
+      box.append(addSection, el("h2", "", "Relevant coursework:"));
+
+      const coursework = el("div", "edit-coursework");
+      degree.coursework.forEach((course, courseIndex) => {
+        const row = el("div", "coursework-item");
+        const field = editField(`Course ${courseIndex + 1}`, course, (value) => {
+          degree.coursework[courseIndex] = value;
+        });
+        const remove = el("button", "edit-action", "Remove course");
+        remove.type = "button";
+        remove.setAttribute("aria-label", `Remove course ${courseIndex + 1} from degree ${degreeIndex + 1}`);
+        remove.addEventListener("click", () => {
+          degree.coursework.splice(courseIndex, 1);
+          renderEducation(data);
+          page.querySelectorAll(".add-course")[degreeIndex].focus();
+        });
+        row.append(field, remove);
+        coursework.append(row);
+      });
+      box.append(coursework);
+
+      const actions = el("div", "degree-actions");
+      const addCourse = el("button", "edit-action add-course", "Add course");
+      addCourse.type = "button";
+      addCourse.addEventListener("click", () => {
+        degree.coursework.push("");
+        renderEducation(data);
+        const courses = page.querySelectorAll(".edit-degree")[degreeIndex].querySelectorAll(".coursework-item input");
+        courses[courses.length - 1].focus();
+      });
+      const removeDegree = el("button", "edit-action", "Remove degree");
+      removeDegree.type = "button";
+      removeDegree.setAttribute("aria-label", `Remove degree ${degreeIndex + 1}`);
+      removeDegree.addEventListener("click", () => {
+        data.degrees.splice(degreeIndex, 1);
+        renderEducation(data);
+        page.querySelector(".add-degree").focus();
+      });
+      actions.append(addCourse, removeDegree);
+      box.append(actions);
+      page.append(box);
+    });
+
+    const addDegree = el("button", "edit-action add-degree", "Add degree");
+    addDegree.type = "button";
+    addDegree.addEventListener("click", () => {
+      data.degrees.push({ name: "", college: "", location: "", dates: "", sections: [], coursework: [] });
+      renderEducation(data);
+      const degrees = page.querySelectorAll(".edit-degree");
+      degrees[degrees.length - 1].querySelector("input").focus();
+    });
+    page.append(addDegree);
+    return;
+  }
+
   data.degrees.forEach((degree) => {
     const box = el("div", "job");
     box.append(el("h3", "", degree.name));
@@ -127,6 +293,67 @@ function renderEducation(data) {
 
 function renderSkills(data) {
   const page = document.getElementById("skills");
+  if (isEditing) {
+    page.replaceChildren();
+    data.categories.forEach((category, categoryIndex) => {
+      const box = el("div", "edit-section edit-category");
+      const name = editField("Category", category.name, (value) => {
+        category.name = value;
+      });
+      box.append(name);
+
+      category.skills.forEach((skill, skillIndex) => {
+        const row = el("div", "edit-skill");
+        const field = editField(`Skill ${skillIndex + 1}`, skill, (value) => {
+          category.skills[skillIndex] = value;
+        });
+        const remove = el("button", "edit-action", "Remove skill");
+        remove.type = "button";
+        remove.setAttribute("aria-label", `Remove skill ${skillIndex + 1} from category ${categoryIndex + 1}`);
+        remove.addEventListener("click", () => {
+          category.skills.splice(skillIndex, 1);
+          renderSkills(data);
+          page.querySelectorAll(".add-skill")[categoryIndex].focus();
+        });
+        row.append(field, remove);
+        box.append(row);
+      });
+
+      const actions = el("div", "skill-actions");
+      const addSkill = el("button", "edit-action add-skill", "+");
+      addSkill.type = "button";
+      addSkill.setAttribute("aria-label", `Add skill to category ${categoryIndex + 1}`);
+      addSkill.addEventListener("click", () => {
+        category.skills.push("");
+        renderSkills(data);
+        const skills = page.querySelectorAll(".edit-category")[categoryIndex].querySelectorAll(".edit-skill input");
+        skills[skills.length - 1].focus();
+      });
+      const removeCategory = el("button", "edit-action", "Remove category");
+      removeCategory.type = "button";
+      removeCategory.setAttribute("aria-label", `Remove category ${categoryIndex + 1}`);
+      removeCategory.addEventListener("click", () => {
+        data.categories.splice(categoryIndex, 1);
+        renderSkills(data);
+        page.querySelector(".add-category").focus();
+      });
+      actions.append(addSkill, removeCategory);
+      box.append(actions);
+      page.append(box);
+    });
+
+    const addCategory = el("button", "edit-action add-category", "Add category");
+    addCategory.type = "button";
+    addCategory.addEventListener("click", () => {
+      data.categories.push({ name: "", skills: [] });
+      renderSkills(data);
+      const categories = page.querySelectorAll(".edit-category");
+      categories[categories.length - 1].querySelector("input").focus();
+    });
+    page.append(addCategory);
+    return;
+  }
+
   const dl = el("dl", "skills");
   data.categories.forEach((cat) => {
     dl.append(el("dt", "", cat.name), el("dd", "", cat.skills.join(" · ")));
@@ -157,7 +384,7 @@ editButton.addEventListener("click", () => {
   okButton.disabled = true;
   cancelButton.disabled = false;
   applyButton.disabled = true;
-  renderGeneral(working.general);
+  renderAll(working);
   const generalPage = document.getElementById("general");
   if (!generalPage.hidden) {
     generalPage.querySelector("input").focus();
