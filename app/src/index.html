@@ -1,30 +1,36 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Xavier Mampouya</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="/main.js" defer></script>
-  </head>
 
-  <body>
-    <main class="window">
-      <div class="tab-row" id="row-top">
-        <button class="tab" data-tab="education">Education</button>
-        <button class="tab" data-tab="skills">Skills</button>
-      </div>
-      <div class="tab-row" id="row-bottom">
-        <button class="tab active" data-tab="general">General</button>
-        <button class="tab" data-tab="experience">Experience</button>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xavier Mampouya</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="/main.js" defer></script>
+</head>
 
-      <div class="panel">
-        <section id="general" class="page"></section>
-        <section id="experience" class="page" hidden></section>
-        <section id="education" class="page" hidden></section>
-        <section id="skills" class="page" hidden></section>
-      </div>
-    </main>
-  </body>
+<body>
+  <main class="window">
+    <div class="tab-row" id="row-top">
+      <button class="tab" data-tab="education">Education</button>
+      <button class="tab" data-tab="skills">Skills</button>
+    </div>
+    <div class="tab-row" id="row-bottom">
+      <button class="tab active" data-tab="general">General</button>
+      <button class="tab" data-tab="experience">Experience</button>
+    </div>
+
+    <div class="panel">
+      <section id="general" class="page"></section>
+      <section id="experience" class="page" hidden></section>
+      <section id="education" class="page" hidden></section>
+      <section id="skills" class="page" hidden></section>
+    </div>
+
+    <footer class="footer">
+      <button type="button" class="edit-button">Edit</button>
+    </footer>
+  </main>
+</body>
+
 </html>
