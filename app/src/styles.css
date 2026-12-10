@@ -126,7 +126,43 @@ dd {
   margin: 0;
 }
 
+.edit-field {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.edit-field input,
+.edit-field textarea {
+  display: block;
+  width: 100%;
+  padding: 3px;
+  border: 1px solid #919b9c;
+  font: inherit;
+}
+
+.edit-field textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.edit-section {
+  margin: 12px 0;
+  padding: 8px;
+  border: 1px solid #d6d2c2;
+}
+
+.edit-action {
+  padding: 3px 10px;
+  background: #f4f4ee;
+  color: #000;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  font: inherit;
+}
+
 .footer {
+  display: flex;
+  align-items: center;
   padding-top: 10px;
 }
 
@@ -143,7 +179,7 @@ dd {
   display: flex;
   justify-content: flex-end;
   gap: 6px;
-  padding-top: 10px;
+  margin-left: auto;
 }
 
 .buttons button {
