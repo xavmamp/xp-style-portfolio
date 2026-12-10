@@ -34,9 +34,60 @@ function subsection(heading, text) {
   return frag;
 }
 
+function editField(labelText, value, onInput, multiline = false) {
+  const label = el("label", "edit-field", labelText);
+  const input = el(multiline ? "textarea" : "input");
+  input.value = value;
+  input.addEventListener("input", () => onInput(input.value));
+  label.append(input);
+  return label;
+}
+
 // ---------- one render function per tab ----------
 function renderGeneral(data) {
   const page = document.getElementById("general");
+  if (isEditing) {
+    const name = editField("Name (required)", data.name, (value) => {
+      data.name = value;
+    });
+    name.querySelector("input").required = true;
+    const role = editField("Role", data.role, (value) => {
+      data.role = value;
+    });
+    page.replaceChildren(name, role);
+
+    data.sections.forEach((section, index) => {
+      const box = el("div", "edit-section");
+      const heading = editField("Heading", section.heading, (value) => {
+        section.heading = value;
+      });
+      const text = editField("Text", section.text, (value) => {
+        section.text = value;
+      }, true);
+      const remove = el("button", "edit-action", "Remove section");
+      remove.type = "button";
+      remove.setAttribute("aria-label", `Remove section ${index + 1}`);
+      remove.addEventListener("click", () => {
+        data.sections.splice(index, 1);
+        renderGeneral(data);
+        page.querySelector(".add-section").focus();
+      });
+      box.append(heading, text, remove);
+      page.append(box);
+    });
+
+    const add = el("button", "edit-action add-section", "Add section");
+    add.type = "button";
+    add.addEventListener("click", () => {
+      data.sections.push({ heading: "", text: "" });
+      renderGeneral(data);
+      const fields = page.querySelectorAll(".edit-section input");
+      fields[fields.length - 1].focus();
+    });
+    page.append(add);
+    return;
+  }
+
   page.replaceChildren(el("h1", "", data.name));
   if (data.role) page.append(el("p", "subtitle", data.role));
   data.sections.forEach((s) => page.append(subsection(s.heading, s.text)));
@@ -91,8 +142,40 @@ function renderAll(cv) {
 }
 
 const saved = load(defaultCv);
-const working = structuredClone(saved);
+let working = structuredClone(saved);
+let isEditing = false;
 renderAll(working);
+
+const editButton = document.querySelector(".edit-button");
+const okButton = document.getElementById("ok");
+const cancelButton = document.getElementById("cancel");
+const applyButton = document.getElementById("apply");
+
+editButton.addEventListener("click", () => {
+  isEditing = true;
+  editButton.hidden = isEditing;
+  okButton.disabled = true;
+  cancelButton.disabled = false;
+  applyButton.disabled = true;
+  renderGeneral(working.general);
+  const generalPage = document.getElementById("general");
+  if (!generalPage.hidden) {
+    generalPage.querySelector("input").focus();
+  } else {
+    document.querySelector(".tab.active").focus();
+  }
+});
+
+cancelButton.addEventListener("click", () => {
+  working = structuredClone(saved);
+  isEditing = false;
+  renderAll(working);
+  editButton.hidden = isEditing;
+  okButton.disabled = false;
+  cancelButton.disabled = true;
+  applyButton.disabled = true;
+  editButton.focus();
+});
 
 // ---------- tab switching (unchanged) ----------
 const tabs = document.querySelectorAll(".tab");
