@@ -206,6 +206,10 @@ I named the product Luna and changed the window title to "System Properties". I 
 
 I copied the new `app.exe` into `release` and updated the README download link.
 
-## 11. State of affairs
+## 11. Renaming the executable
+
+To match the product name, I renamed the executable in `release` to `luna.exe` and updated the README download link. I also set `mainBinaryName` to `luna` in `tauri.conf.json`, so that future builds produce `luna.exe` instead of `app.exe`.
+
+## 12. State of affairs
 
 The rebuilt executable shows the Luna icon in File Explorer, but the taskbar still shows the old icon. That issue remains open.
