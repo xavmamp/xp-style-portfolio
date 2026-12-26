@@ -1,6 +1,6 @@
 # Luna - System Properties
 
-> My CV as a desktop mini-program styled like a Windows XP "System Properties" window, with tabs for General, Experience, Education and Skills. Built with Tauri.
+> Your CV as a desktop mini-program styled like a Windows XP "System Properties" window, with tabs for General, Experience, Education and Skills. Built with Tauri.
 
 ![General tab of the Luna CV window](docs/images/luna-system-properties.png)
 
@@ -8,7 +8,7 @@
 
 ## Download
 
-[Download the Windows program](release/app.exe?raw=true) and make your own CV. The single `.exe` opens the CV with a double-click. You can customize the CV directly in the program: open **Edit**, make your changes, and apply or save them. It runs on Windows 10 and 11. Windows may show a SmartScreen warning because the file isn't code-signed: click **More info**, then **Run anyway**.
+[Download the Windows program](release/luna.exe?raw=true) and make your own CV. The single `.exe` opens the CV with a double-click. You can customize the CV directly in the program: open **Edit**, make your changes, and apply or save them. It runs on Windows 10 and 11. Windows may show a SmartScreen warning because the file isn't code-signed: click **More info**, then **Run anyway**.
 
 ## Run locally
 
@@ -33,10 +33,8 @@ Tauri, with plain HTML, CSS and JavaScript.
 
 ## Credits
 
-The Windows XP "System Properties" idea comes from [Saba Burduli's portfolio](https://sababurduli.dev/). This project is my own implementation built from my CV, and it doesn't reuse his code or content.
+The Windows XP "System Properties" idea comes from [Saba Burduli's portfolio](https://sababurduli.dev/). This project is my own implementation, and it doesn't reuse his code or content.
 
 ## License
 
 The code is released under the [MIT License](LICENSE.txt).
-
-The CV content (text, contact details and screenshots of it) is mine and isn't licensed for reuse.
