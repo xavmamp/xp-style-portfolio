@@ -239,3 +239,9 @@ dd {
 #close-warning .buttons {
   margin-top: 16px;
 }
+
+.move-actions {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0;
+}
