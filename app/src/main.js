@@ -51,6 +51,37 @@ function cleanValue(value) {
   return value.trim() ? value : "";
 }
 
+function moveItem(items, index, direction) {
+  const target = index + direction;
+  if (target < 0 || target >= items.length) return;
+  [items[index], items[target]] = [items[target], items[index]];
+}
+
+function moveButtons(items, index, label, rerender) {
+  const wrapper = el("div", "move-actions");
+  [
+    ["Move up", "up", -1],
+    ["Move down", "down", 1],
+  ].forEach(([text, word, direction]) => {
+    const button = el("button", "edit-action", text);
+    button.type = "button";
+    button.disabled = !items[index + direction];
+    button.setAttribute("aria-label", `Move ${label} ${index + 1} ${word}`);
+    button.addEventListener("click", () => {
+      moveItem(items, index, direction);
+      rerender(index + direction, direction);
+    });
+    wrapper.append(button);
+  });
+  return wrapper;
+}
+
+function focusMoveButton(box, direction) {
+  const [up, down] = box.querySelectorAll(":scope > .move-actions button");
+  const [same, other] = direction === -1 ? [up, down] : [down, up];
+  (same.disabled ? other : same).focus();
+}
+
 function cleanSections(sections) {
   return sections
     .map((section) => ({
@@ -117,7 +148,15 @@ function renderGeneral(data) {
         renderGeneral(data);
         page.querySelector(".add-section").focus();
       });
-      box.append(heading, text, remove);
+      const move = moveButtons(data.sections, index, "section", (newIndex, direction) => {
+        renderGeneral(data);
+        const moved = page.querySelectorAll(".edit-section")[newIndex];
+        const [up, down] = moved.querySelectorAll(".move-actions button");
+        const same = direction === -1 ? up : down;
+        const other = direction === -1 ? down : up;
+        (same.disabled ? other : same).focus();
+      });
+      box.append(heading, text, move, remove);
       page.append(box);
     });
 
@@ -191,7 +230,15 @@ function renderExperience(data) {
         renderExperience(data);
         page.querySelector(".add-job").focus();
       });
-      box.append(addBullet, removeJob);
+      const move = moveButtons(data.jobs, jobIndex, "job", (newIndex, direction) => {
+        renderExperience(data);
+        const moved = page.querySelectorAll(".edit-job")[newIndex];
+        const [up, down] = moved.querySelectorAll(".move-actions button");
+        const same = direction === -1 ? up : down;
+        const other = direction === -1 ? down : up;
+        (same.disabled ? other : same).focus();
+      });
+      box.append(addBullet, move, removeJob);
       page.append(box);
     });
 
@@ -253,7 +300,12 @@ function renderEducation(data) {
           renderEducation(data);
           page.querySelectorAll(".add-degree-section")[degreeIndex].focus();
         });
-        row.append(heading, text, remove);
+        const move = moveButtons(degree.sections, sectionIndex, "section", (newIndex, direction) => {
+          renderEducation(data);
+          const box = page.querySelectorAll(".edit-degree")[degreeIndex];
+          focusMoveButton(box.querySelectorAll(".degree-section")[newIndex], direction);
+        });
+        row.append(heading, text, move, remove);
         box.append(row);
       });
 
@@ -304,7 +356,11 @@ function renderEducation(data) {
         page.querySelector(".add-degree").focus();
       });
       actions.append(addCourse, removeDegree);
-      box.append(actions);
+      const move = moveButtons(data.degrees, degreeIndex, "degree", (newIndex, direction) => {
+        renderEducation(data);
+        focusMoveButton(page.querySelectorAll(".edit-degree")[newIndex], direction);
+      });
+      box.append(move, actions);
       page.append(box);
     });
 
@@ -383,7 +439,11 @@ function renderSkills(data) {
         page.querySelector(".add-category").focus();
       });
       actions.append(addSkill, removeCategory);
-      box.append(actions);
+      const move = moveButtons(data.categories, categoryIndex, "category", (newIndex, direction) => {
+        renderSkills(data);
+        focusMoveButton(page.querySelectorAll(".edit-category")[newIndex], direction);
+      });
+      box.append(move, actions);
       page.append(box);
     });
 
